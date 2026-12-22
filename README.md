@@ -4,8 +4,8 @@ Notebooks and data for the MSc thesis *From Observations to Residential Exposure
 Population-Weighted Assessment of Ambient NO₂ in the Metropolitan City of Milan (2022–2025)*, Geoinformatics Engineering,
 Politecnico di Milano.
 
-**Question.** What NO₂ concentration do residents have at home, how much higher is it than the average over the land, and
-at which spatial scale does the difference arise?
+**Question.** What outdoor NO₂ concentration do residents have at their place of residence, does it differ from the average over
+the land, and at which spatial scale does a difference arise? Indoor air, commuting and time spent elsewhere are not included.
 
 **Method.** Monthly means from 16 stations train a random forest with 25 land-use, road, vegetation and population
 predictors, after removing a network-wide annual factor. The model gives monthly NO₂ on a 100 m grid. The surfaces are combined
@@ -14,13 +14,15 @@ exposure (PWE).
 
 ![Workflow and main results](figures/thesis/fig4_1_workflow.png)
 
-Figure 4.1 of the thesis.
+Figure 4.1 of the thesis. Roads: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 ## Main results
 
 | | value | 95 % interval |
 |---|---|---|
-| R² for stations left out of the training | 0.795 | |
+| R², station-months of stations left out of the training | 0.795 | |
+| R², four-year means of these stations | 0.727 | |
 | Area mean (AM), 2022–2025 | 23.5 µg m⁻³ | 22.7 to 30.3 |
 | Population-weighted exposure (PWE), 2022–2025 | 31.1 µg m⁻³ | 29.2 to 32.6 |
 | PWE − AM | 7.5 µg m⁻³ | 2.5 to 8.1 |
@@ -28,8 +30,8 @@ Figure 4.1 of the thesis.
 | PWE in 2022 and 2025 | 33.7 and 28.7 µg m⁻³ | |
 | Residents above 20 µg m⁻³ in 2025 | 95.5 % | |
 
-The intervals come from resampling the 16 stations. Only three stations have low concentrations, which makes the interval of
-the area mean wide on the upper side (notebook 08).
+The intervals come from resampling the 16 stations, with model, predictors and residents fixed. Only three stations have low
+concentrations; the upper limit of AM and the lower limit of PWE − AM depend on the few samples without them (notebook 08).
 
 ## Contents
 
@@ -37,7 +39,7 @@ the area mean wide on the upper side (notebook 08).
 notebooks/     00 to 09, A1, A2; no2lib/ has paths, raster input/output and plot styles
 config.yml     all parameters
 data/          derived layers and reference values; links and licenses of the original data
-figures/       thesis/: the figures as printed in the thesis; notebooks/: the figures written by the notebooks
+figures/       thesis/: the figures as printed in the thesis; notebooks/: the figures written by the notebooks; sources, licenses
 scripts/       download of the original data; NDVI export
 ```
 
@@ -67,32 +69,70 @@ simpler layout.
 ```bash
 conda env create -f environment.yml
 conda activate no2-milan
-cd notebooks
 ```
 
 **Quick path**, from the derived data in the repository:
 
 ```bash
-for n in 00 01 02 03 04 05 06 07 08 09; do
-  jupyter nbconvert --to notebook --execute --inplace ${n}_*.ipynb || break
-done
+(
+  cd notebooks || exit 1
+  for n in 00 01 02 03 04 05 06 07 08 09; do
+    jupyter nbconvert --to notebook --execute --inplace ${n}_*.ipynb || exit 1
+  done
+) && echo "all notebooks finished"
 ```
 
-This takes about 4 minutes and up to 6 GB of memory (measured on an Apple M2 Ultra).
+This takes about 4 minutes and up to 6 GB of memory (measured on an Apple M2 Ultra). The loop stops with an error code at the first
+notebook that fails.
 
 **Full path**, from the original data:
 
-1. From the main folder, `python scripts/download_data.py`, and the two manual steps in [data/raw/README.md](data/raw/README.md) (about 2 GB).
-2. Run `A1_layers_from_raw` (4 minutes, 5.6 GB of memory).
-3. Run 01 and 02, then `A2_ensembles` (2 hours with 4 threads, 3.6 GB), then 03 to 09.
+1. Download (about 2 GB); two sources need a manual step, see [data/raw/README.md](data/raw/README.md):
 
-Notebooks 01 to 09 end with a check of their results against the values of the thesis, with a relative tolerance of 10⁻⁶.
+   ```bash
+   python scripts/download_data.py
+   ```
+2. Run the notebooks in this order, from the main folder:
+
+   ```bash
+   (
+     cd notebooks || exit 1
+     for n in A1 01 02 A2 03 04 05 06 07 08 09 00; do
+       jupyter nbconvert --to notebook --execute --inplace ${n}_*.ipynb || exit 1
+     done
+   ) && echo "all notebooks finished"
+   ```
+
+A1 takes 4 minutes and 5.6 GB of memory. A2 takes 88 minutes with 12 threads (about 2 hours with 4) and 3.7 GB. The number of threads is
+`threads` in `config.yml` (4) or the environment variable `NO2_THREADS`; it changes the results only by rounding.
+
+**Checks.** Notebooks 01 to 09 end with a comparison of their results with the values of the thesis:
+
+| message | meaning |
+|---|---|
+| `PASSED` | all values within a relative tolerance of 10⁻⁶ |
+| `SMALL DIFFERENCES` | complete, but the listed values differ by up to 1 %; possible on another platform |
+| error, notebook stops | a difference above 1 % (5 % for single stored predictions) or a missing value |
+
+With `NO2_STRICT=1` small differences also stop the notebook.
+
+The notebooks are written for this study area and period; `config.yml` documents the parameters and is not meant for transfer to
+another area without changes to the code.
 
 ## Data and licenses
 
-Code: MIT ([LICENSE](LICENSE)). Data: licenses of the sources, see [data/README.md](data/README.md). Sources: ARPA Lombardia
-(CC0), ISTAT, Regione Lombardia DUSAF 7.0, Comune di Milano, EEA (CC BY), © OpenStreetMap contributors (ODbL), modified
-Copernicus Sentinel data 2022–2025, GHAP and RIMM NO₂ maps (CC BY, Zenodo).
+- **Code**: MIT, see [LICENSE](LICENSE).
+- **Source data and layers derived from them**: license of the source, file by file in [data/README.md](data/README.md).
+- **OpenStreetMap**: the files in `data/derived/roads/` and the layers `rivers` and `motorways_outside` of `data/derived/basemap.gpkg` are
+  derivative databases of OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), and are available
+  under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Results of this study** (NO₂ surfaces, model runs, reference values, figures):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for the parts the author can license; layers derived from OpenStreetMap
+  stay under the ODbL. For the figures see [figures/README.md](figures/README.md).
+
+Sources: ARPA Lombardia (CC0 1.0); ISTAT, Regione Lombardia (DUSAF 7.0), Comune di Milano, European Environment Agency (CC BY);
+OpenStreetMap contributors (ODbL 1.0); modified Copernicus Sentinel data 2022–2025; NO₂ maps by Jing Wei, Zhanqing Li and Tong Zhu
+and by Johannes Heisig (CC BY 4.0).
 
 ## Citation
 
