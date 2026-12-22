@@ -414,7 +414,7 @@ def box07_metrics(p, m):
 
 def box08_support(p, m):
     (x, w), y, h = BOX8, ROW4[0], C["support_map_h"]
-    p.panel(x, ROW4, w, "08", "Support experiments")
+    p.panel(x, ROW4, w, "08", "Supporting analyses")
     p.field(x + 1.5, y + INNER_Y, w - 3, ROW4[1] - INNER_LOSS)
     width = (w - 3 - 2.2 - 1.6) / 2
     for k, (grid, label) in enumerate(((m.surface("four_year"), "100 m"), (m.mean_1km(), "1 km"))):
@@ -423,7 +423,7 @@ def box08_support(p, m):
         p.text(xk + width / 2, y + 9.0 + h + 0.3, label, ha="center")
     n_urban = len(m.stations.query("station_type == 'background' and station_area == 'urban'"))
     y += 9.0 + h + 3.6
-    for head, body in (("1 km aggregation", "100 m surface averaged to 1 km"), ("Background-station means", f"{n_urban} urban background stations"),
+    for head, body in (("1 km aggregation", "100 m surface averaged to 1 km"), ("Background station means", f"{n_urban} urban background stations"),
                        ("Station resampling", f"{STUDY['exposure']['station_resamples']} draws, factor and forest refitted")):
         p.heading(2.8, y, head)
         p.text(2.8, y + 3.0, body)
