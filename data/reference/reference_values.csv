@@ -576,3 +576,15 @@ perm_r2_drop_land_use,0.0156151923759328,-
 perm_r2_drop_population,0.0097270401749022,-
 perm_r2_drop_location,0.0039048927495852,-
 perm_r2_drop_vegetation,-0.0005275724811853,-
+loso_station_mean_r2_mean,0.727090511053,-
+loso_station_mean_r2_sd,0.00309925090156,-
+linear_station_mean_r2,0.506025906443,-
+pop_above_40_four_year_study_area,56687.8984403,persons
+coarse_pop_share_above_40_pct_four_year_study_area,0,%
+pop_share_above_40_four_year_study_area_pct_ci_lo,0,%
+pop_share_above_40_four_year_study_area_pct_ci_hi,6.70056387817,%
+n_municipalities_am_below_20_year_2025,49,municipalities
+n_municipalities_am_below_20_pwe_above_20_year_2025,42,municipalities
+n_municipalities_am_below_20_pwe_above_20_year_2025_outer_ring,41,municipalities
+population_am_below_20_pwe_above_20_year_2025,310084,persons
+n_municipalities_rank_difference_10_four_year,67,municipalities
