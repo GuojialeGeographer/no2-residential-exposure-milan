@@ -12,7 +12,9 @@ predictors, after removing a network-wide annual factor. The model gives monthly
 with the residents of the census sections at the end of 2023. The area mean (AM) is compared with the population-weighted
 exposure (PWE).
 
-![Workflow and main results](figures/fig4_1_workflow.png)
+![Workflow and main results](figures/thesis/fig4_1_workflow.png)
+
+Figure 4.1 of the thesis.
 
 ## Main results
 
@@ -35,7 +37,7 @@ the area mean wide on the upper side (notebook 08).
 notebooks/     00 to 09, A1, A2; no2lib/ has paths, raster input/output and plot styles
 config.yml     all parameters
 data/          derived layers and reference values; links and licenses of the original data
-figures/       the figures of the thesis, written by the notebooks
+figures/       thesis/: the figures as printed in the thesis; notebooks/: the figures written by the notebooks
 scripts/       download of the original data; NDVI export
 ```
 
@@ -55,6 +57,10 @@ scripts/       download of the original data; NDVI export
 | [A2](notebooks/A2_ensembles.ipynb) | 20 seeds and 500 station samples | |
 
 The notebooks are stored with their output and can be read without running anything.
+
+`figures/thesis/` holds the 20 figures as they appear in the thesis; they were drawn with separate, more detailed plotting code
+that is not part of this repository. `figures/notebooks/` holds the same figures drawn by the notebooks from the same data, in a
+simpler layout.
 
 ## How to run
 
