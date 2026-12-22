@@ -10,7 +10,7 @@ from matplotlib import font_manager
 from matplotlib.collections import LineCollection
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch, PathPatch, Polygon, Rectangle
+from matplotlib.patches import ConnectionPatch, Patch, PathPatch, Polygon, Rectangle
 from matplotlib.path import Path
 from pyproj import Transformer
 
@@ -259,10 +259,11 @@ def north_and_scale(ax, north=(478300, 5048500), scale=(475800, 5001000), km=(0,
 def draw_stations(ax, stations, colors="white", size=16, lw=0.6):
     """stations: columns x, y, station_type; triangle = traffic, circle = background."""
     c = np.asarray(colors, dtype=object) if not isinstance(colors, str) else np.array([colors] * len(stations), dtype=object)
+    sizes = np.broadcast_to(size, len(stations))
     for t in TYPE_MARKER:
         k = (stations["station_type"] == t).to_numpy()
-        ax.scatter(stations["x"][k], stations["y"][k], marker=TYPE_MARKER[t], s=size, c="white", ec="white", lw=lw + 0.6, zorder=19)
-        ax.scatter(stations["x"][k], stations["y"][k], marker=TYPE_MARKER[t], s=size, c=list(c[k]), ec="black", lw=lw, zorder=20)
+        ax.scatter(stations["x"][k], stations["y"][k], marker=TYPE_MARKER[t], s=sizes[k], c="white", ec="white", lw=lw + 0.6, zorder=19)
+        ax.scatter(stations["x"][k], stations["y"][k], marker=TYPE_MARKER[t], s=sizes[k], c=list(c[k]), ec="black", lw=lw, zorder=20)
 
 
 def line_handle(what, label=None):
@@ -277,6 +278,20 @@ def station_handles(fc="#bdbdbd", ms=4.5):
             for t in ["traffic", "background"]]
 
 
-def extent_box(ax, extent, color="#0072B2", lw=0.8):
+def _around_legend(start, end, **kwargs):
+    """Keep the last bend just outside the detail map, clear of the legend."""
+    x = end[0] - 0.18 * (end[0] - start[0])
+    return Path([start, (x, start[1]), (x, end[1]), end])
+
+
+def extent_box(ax, extent, color="#0072B2", lw=0.8, detail=None, route_below=False):
     x0, y0, x1, y1 = extent
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="none", ec=color, lw=lw, zorder=28))
+    if detail is not None:
+        for y, corner in [(y0, 0), (y1, 1)]:
+            # For a tall detail map, route the lower line around the legend below the overview.
+            style = _around_legend if route_below and corner == 0 else "arc3"
+            link = ConnectionPatch((x1, y), (0, corner), ax.transData, detail.transAxes,
+                                   color=color, lw=0.45, connectionstyle=style, clip_on=False, zorder=2)
+            link.set_in_layout(False)
+            ax.figure.add_artist(link)
