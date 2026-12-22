@@ -3,7 +3,7 @@
 | folder | content | in the repository |
 |---|---|---|
 | `raw/` | original files, see [raw/README.md](raw/README.md) for links and licenses | only NDVI (11 MB) |
-| `derived/` | layers made by notebooks A1 and A2, input of notebooks 01–09 | yes |
+| `derived/` | layers made by notebooks A1 and A2, input of notebooks 01–09; `figures/`: three files used only by `figures/code` | yes |
 | `reference/` | `reference_values.csv`: values reported in the thesis, used by the check cells; `tables/`: the result tables of the thesis as CSV | yes |
 | `work/` | files passed between the notebooks | no, written when they run |
 
@@ -31,6 +31,11 @@ All rasters are in EPSG:32632 and share the origin (472000, 5060000), except tho
 | `basemap.gpkg` | regions and provinces; rivers and motorways outside the study area | ISTAT; OpenStreetMap | CC BY 4.0; ODbL 1.0 |
 | `no2_surfaces_100m.tif` | modeled NO₂: four-year, yearly and seasonal means | this study | CC BY 4.0, see below |
 | `ensembles/*.parquet` | results of the repeated model runs | this study | CC BY 4.0 |
+| `figures/base_month_no2_100m.tif` | modeled NO₂ of each calendar month before the annual factor; times the factor of a year it is the surface of that month and year (Figures 4.1 and 5.3) | this study | CC BY 4.0, see below |
+| `figures/locator_maps.gpkg` | regions of Italy, provinces of Lombardy, less simplified than in `basemap.gpkg` (Figure 3.1) | ISTAT | CC BY 4.0 |
+| `figures/sections_example.gpkg` | 205 census sections with residents (Figure 4.1) | ISTAT | CC BY 4.0 |
+
+The files in `figures/` were made with `scripts/figure_layers.py`.
 
 ## Attribution
 
@@ -57,6 +62,6 @@ GeoPackage layers. Notebook A1 contains the method by which they were made.
 **Other terms.** Comune di Milano, districts (ds379), CC BY without a stated version: reprojected. ARPA Lombardia, CC0 1.0. NDVI:
 contains modified Copernicus Sentinel data 2022–2025.
 
-**Results of this study** (`no2_surfaces_100m.tif`, `ensembles/`, `reference/`): CC BY 4.0, for the parts the author can license; layers
+**Results of this study** (`no2_surfaces_100m.tif`, `figures/base_month_no2_100m.tif`, `ensembles/`, `reference/`): CC BY 4.0, for the parts the author can license; layers
 derived from OpenStreetMap stay under the ODbL. The model uses road predictors computed from OpenStreetMap; name the
 OpenStreetMap contributors when you redistribute the surfaces.
