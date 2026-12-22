@@ -1,0 +1,8 @@
+data/raw/*
+!data/raw/README.md
+!data/raw/SHA256SUMS
+!data/raw/sentinel2/
+data/work/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
