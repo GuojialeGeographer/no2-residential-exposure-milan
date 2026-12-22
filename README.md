@@ -14,13 +14,15 @@ exposure (PWE).
 
 ![Study area and monitoring stations](figures/thesis/fig3_1_study_area.png)
 
-Study area with land use and the 16 monitoring stations (Figure 3.1 of the thesis). Boundaries: ISTAT, CC BY 4.0. Land use: Regione
-Lombardia, DUSAF 7.0, CC BY 4.0. Roads and rivers: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+Study area with land use and the 16 monitoring stations (Figure 3.1 of the thesis). Station locations from ARPA Lombardia (CC0).
+Boundaries from ISTAT and land use from Regione Lombardia (DUSAF 7.0), both CC BY 4.0. Roads and rivers: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 ![Workflow and main results](figures/thesis/fig4_1_workflow.png)
 
-Workflow and main results (Figure 4.1 of the thesis). Roads: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+Workflow and main results (Figure 4.1). The scatterplot shows held-out predictions averaged over 20 random seeds.
+For the concentration surfaces and exposure estimates, the forest was fitted to all 16 stations with seed 42.
+Roads © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 ## Main results
@@ -45,7 +47,7 @@ concentrations; the upper limit of AM and the lower limit of PWE − AM depend o
 notebooks/     00 to 09, A1, A2; no2lib/ has paths, raster input/output and plot styles
 config.yml     all parameters
 data/          derived layers, reference values and result tables; links and licenses of the original data
-figures/       thesis/: the figures as printed in the thesis; code/: the scripts that draw them; notebooks/: the figures written by
+figures/       thesis/: reference figures; code/: the scripts that draw them; notebooks/: the figures written by
                the notebooks; sources, licenses
 scripts/       download of the original data; NDVI export; data files made only for the figures
 ```
@@ -67,7 +69,8 @@ scripts/       download of the original data; NDVI export; data files made only 
 
 The notebooks are stored with their output and can be read without running anything.
 
-`figures/thesis/` holds the 20 figures as they appear in the thesis, `figures/code/` the scripts that draw them.
+`figures/thesis/` contains the 20 figures as printed in the thesis. The scripts in `figures/code/` draw them from the study data.
+See [notes on Figures 4.1 and A.1](figures/README.md#reading-the-figures) for the model seeds and land-use classes.
 `figures/notebooks/` holds the same figures drawn by the notebooks from the same data, in a simpler layout. `data/reference/tables/` has the result tables of the thesis as CSV files.
 
 ## How to run
@@ -135,8 +138,10 @@ With `NO2_STRICT=1` small differences also stop the notebook.
 python figures/code/draw.py --compare
 ```
 
-This writes PDF and PNG files to `figures/output/` and compares them with `figures/thesis/`. It takes about 1 minute and up to
-6 GB of memory (Apple M2 Ultra, four figures at a time). The font Times New Roman must be installed. Figure 3.1 is laid out by
+This writes PDFs and PNGs to `figures/output/`. Only the PNGs are compared with `figures/thesis/`.
+With `--compare`, pixel differences are reported but do not cause the command to fail. Use `--strict` to require all requested PNGs
+to match. Figure 7.4 has a known rendering difference on industrial site outlines (see [comparison details](figures/README.md#comparison)).
+Drawing takes about 1 minute and up to 6 GB of memory (Apple M2 Ultra, four figures at a time). The font Times New Roman must be installed. Figure 3.1 is laid out by
 QGIS 3.44 and is skipped, with a message, unless the path of `qgis_process` is given, for example on macOS:
 
 ```bash

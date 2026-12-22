@@ -5,8 +5,9 @@
   locator_maps.gpkg         regions of Italy and provinces of Lombardy, less simplified than in basemap.gpkg (figure 3.1)
   sections_example.gpkg     census sections of a small window east of Milan (figure 4.1)
 
-The files are in the repository; this script documents how they were made. It needs the original ISTAT files in data/raw/
-and the files that notebooks 01 to 03 write to data/work/. Run it from the main folder: python scripts/figure_layers.py
+The files are in the repository; this script documents how they were made. It needs the original ISTAT files in data/raw/,
+the 2023 counts in data/derived/population/sections.parquet and the files that notebooks 01 to 03 write to data/work/.
+Run it from the main folder with python scripts/figure_layers.py.
 """
 from pathlib import Path
 

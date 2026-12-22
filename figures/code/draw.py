@@ -3,6 +3,7 @@
     python figures/code/draw.py                    all figures
     python figures/code/draw.py 5.2 A.1            only these
     python figures/code/draw.py --compare          all, and compare them with figures/thesis
+    python figures/code/draw.py --strict           require an exact PNG match for every requested figure
     python figures/code/draw.py --qgis PATH        path of qgis_process, needed for Figure 3.1 only
 
 Every figure has its own script, which can also be run alone. This script first runs prepare.py if its files are missing, and then
@@ -15,7 +16,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from compare import names
+from compare import check, names
 from prepare import FILES
 from shared.data import PREPARED
 from shared.style import OUTPUT, use_style
@@ -36,9 +37,14 @@ def main():
     parser.add_argument("--qgis", metavar="PATH", help="path of qgis_process, for Figure 3.1 (default: environment variable QGIS_PROCESS)")
     parser.add_argument("--jobs", type=int, default=4, help="number of figures drawn at the same time (default: 4)")
     parser.add_argument("--compare", action="store_true", help="compare the results with figures/thesis afterwards")
+    parser.add_argument("--strict", action="store_true", help="compare PNGs and return a nonzero status for differences or missing files")
     args = parser.parse_args()
     selected = names(args.figures)
-    use_style()                                               # stops here if the font is missing
+    try:
+        use_style()
+    except SystemExit as error:
+        print(error, file=sys.stderr)
+        return 3
     env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
     if args.qgis:
         env["QGIS_PROCESS"] = args.qgis
@@ -48,7 +54,7 @@ def main():
         code, text = run("prepare.py", env=env)
         print(text, end="")
         if code:
-            return 1
+            return 3
 
     for name in selected:                                     # an old file must not be taken for a new one
         for suffix in (".png", ".pdf"):
@@ -67,9 +73,15 @@ def main():
                 print(f"{name} FAILED\n{text}")
     print(f"{len(selected) - len(failed) - bool(skipped)} of {len(selected)} figures drawn")
     print(skipped, end="", flush=True)
-    if args.compare:
-        subprocess.run([sys.executable, str(CODE / "compare.py"), *args.figures], env=env)
-    return 1 if failed else 0
+    if failed:
+        return 3
+    if args.compare or args.strict:
+        status = check(selected)
+        if args.strict or status == 3:
+            return status
+        if status:
+            print("Comparison incomplete or different. Use --strict to require a complete match.")
+    return 0
 
 
 if __name__ == "__main__":

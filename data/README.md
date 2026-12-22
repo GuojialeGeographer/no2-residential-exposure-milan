@@ -33,7 +33,7 @@ All rasters are in EPSG:32632 and share the origin (472000, 5060000), except tho
 | `ensembles/*.parquet` | results of the repeated model runs | this study | CC BY 4.0 |
 | `figures/base_month_no2_100m.tif` | modeled NO₂ of each calendar month before the annual factor; times the factor of a year it is the surface of that month and year (Figures 4.1 and 5.3) | this study | CC BY 4.0, see below |
 | `figures/locator_maps.gpkg` | regions of Italy, provinces of Lombardy, less simplified than in `basemap.gpkg` (Figure 3.1) | ISTAT | CC BY 4.0 |
-| `figures/sections_example.gpkg` | 205 census sections with residents (Figure 4.1) | ISTAT | CC BY 4.0 |
+| `figures/sections_example.gpkg` | 205 census sections with 2023 resident counts, including zeros (Figure 4.1) | ISTAT | CC BY 4.0 |
 
 The files in `figures/` were made with `scripts/figure_layers.py`.
 
