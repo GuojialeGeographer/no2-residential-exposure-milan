@@ -106,13 +106,20 @@ notebook that fails.
 A1 takes 4 minutes and 5.6 GB of memory. A2 takes 88 minutes with 12 threads (about 2 hours with 4) and 3.7 GB. The number of threads is
 `threads` in `config.yml` (4) or the environment variable `NO2_THREADS`; it changes the results only by rounding.
 
-**Checks.** Notebooks 01 to 09 end with a comparison of their results with the values of the thesis:
+**Checks.** Notebooks 01 to 09 end with a comparison of their results with the values of the thesis. Notebooks 03, 04 and 08 also compare
+a part of their results with the stored ones. A difference is measured as
+
+$$d = \frac{|\text{new} - \text{reference}|}{\max(1, |\text{reference}|)},$$
+
+that is, relative for values above 1 and absolute for smaller ones.
 
 | message | meaning |
 |---|---|
-| `PASSED` | all values within a relative tolerance of 10⁻⁶ |
-| `SMALL DIFFERENCES` | complete, but the listed values differ by up to 1 %; possible on another platform |
-| error, notebook stops | a difference above 1 % (5 % for single stored predictions) or a missing value |
+| `PASSED` | $d \le 10^{-6}$ for all values |
+| `SMALL DIFFERENCES` | the notebook is complete, but some values have a larger $d$, up to the limit; possible on another platform |
+| error, notebook stops | $d$ above the limit, or a missing value |
+
+The limit is 0.01. Only the single predictions in 03 and the values of single cells in 04 have a limit of 0.05.
 
 With `NO2_STRICT=1` small differences also stop the notebook.
 

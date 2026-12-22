@@ -64,7 +64,7 @@ def cells_to_grid(values, row, col):
 def report(difference, size, what, rtol, limit):
     """Print one of three outcomes: agreement within rtol, small differences, or failure (an error).
 
-    Differences are relative for values above 1 and absolute below. Small differences can occur on another platform, because
+    A difference is measured as |new - reference| / max(1, |reference|): relative above 1, absolute below. Small differences can occur on another platform, because
     the random forest reacts to the last digits of its training values. NO2_STRICT=1 treats them as a failure.
     """
     relative = np.asarray(difference, float) / np.maximum(np.abs(np.asarray(size, float)), 1)
@@ -83,7 +83,7 @@ def report(difference, size, what, rtol, limit):
 
 
 def compare(values, rtol=1e-6):
-    """Check recomputed values against the reference values of the thesis; differences above 1 % are an error."""
+    """Check recomputed values against the reference values of the thesis; a scaled difference above 0.01 is an error."""
     ref = pd.read_csv(REFERENCE).set_index("key")
     t = pd.DataFrame({"recomputed": pd.Series(values, dtype=float)})
     if not t.index.isin(ref.index).all():
@@ -98,8 +98,8 @@ def compare(values, rtol=1e-6):
 
 
 def compare_stored(new, stored, what, limit=0.05):
-    """Check results of this run against stored ones, aligned by index and columns. Single predictions may differ more
-    between platforms than the means in `compare`, so the limit is 5 %."""
+    """Check results of this run against stored ones, aligned by index and columns. The default limit, 0.05, is for single
+    predictions and cells, which may differ more between platforms than means; for summary values pass 0.01."""
     new, stored = pd.DataFrame(new), pd.DataFrame(stored)
     if not (new.index.is_unique and set(new.index) == set(stored.index) and set(new.columns) == set(stored.columns)):
         raise KeyError(f"rows or columns differ from {what}")
