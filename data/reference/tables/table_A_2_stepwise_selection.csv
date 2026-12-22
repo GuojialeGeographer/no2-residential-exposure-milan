@@ -1,0 +1,18 @@
+left_out_station,number,short_name,n_selected,variables,adj_r2_final
+5554,1,Arconate,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+)",0.9313672030422204
+9999,2,Cassano d’Adda,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+)",0.942705250231721
+5532,3,Cinisello Balsamo,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), road_density_500m (+)",0.9278219883877394
+5547,4,Cormano,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+)",0.94276208100441
+5542,5,Liguria,2,"road_density_500m (+), dist_to_center (−)",0.9518691202306314
+5549,6,Magenta,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+)",0.9439586541188132
+5504,7,Marche,3,"road_density_1000m (+), dist_to_motorway (−), road_density_100m (+)",0.9214088795595075
+5548,8,Motta Visconti,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), dist_to_trunk (−), road_length_primary (+)",0.9510759078484236
+10279,9,Pascal,5,"road_density_1000m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+), road_length_motorway (+)",0.9653573574785252
+5534,10,Pioltello,5,"road_density_1000m (+), dist_to_motorway (−), road_density_100m (+), road_length_primary (+), road_density_500m (+)",0.9704458803640178
+5517,11,Rho,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), road_density_500m (+)",0.9482631455648252
+5609,12,San Giuliano Milanese,8,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+), road_length_motorway (+), dist_to_trunk (−), dist_to_center (−)",0.9940873388342992
+5551,13,Senato,3,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−)",0.9130564201709012
+5507,14,Sesto San Giovanni,3,"road_density_1000m (+), pop_density (+), dist_to_motorway (−)",0.9138187936711564
+5520,15,Turbigo,5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+)",0.9247206171407516
+5531,16,Verziere,3,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−)",0.930451810525076
+none,99,None (all 16 stations),5,"road_density_1000m (+), road_density_100m (+), dist_to_motorway (−), road_length_primary (+), pct_residential (+)",0.9443222671029232

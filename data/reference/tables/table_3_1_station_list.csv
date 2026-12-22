@@ -1,0 +1,17 @@
+number,sensor_id,name,short_name,municipality,station_type,station_area,ring,n_included_months,mean_of_monthly_means,match_distance_m
+1,5554,Arconate v. De Gasperi,Arconate,Arconate,background,suburban,outer_ring,46,18.470744902587608,228.79200710443376
+2,9999,Cassano d'Adda 2-v.Milano,Cassano d’Adda,Cassano d'Adda,traffic,urban,outer_ring,40,30.528851268978897,1003.9903884018868
+3,5532,Cinisello Balsamo v.Lincoln,Cinisello Balsamo,Cinisello Balsamo,traffic,urban,outer_ring,48,42.23334028444785,106.74558295229892
+4,5547,Cormano v. Edison,Cormano,Cormano,background,urban,first_ring,47,32.10581477778597,0.4073416598379043
+5,5542,Milano v.Liguria,Liguria,Milano,traffic,urban,core,45,37.06109509869923,1281.989499293876
+6,5549,Magenta v. F. Turati,Magenta,Magenta,traffic,urban,outer_ring,48,28.157762194771387,1113.9687231311111
+7,5504,Milano v.Marche,Marche,Milano,traffic,urban,core,46,41.15841734381981,91.88944323247256
+8,5548,Motta Visconti v. De Gasperi,Motta Visconti,Motta Visconti,background,rural,outer_ring,47,18.83276592391676,113.23156050295442
+9,10279,Milano Pascal Città Studi,Pascal,Milano,background,urban,core,47,29.77514945686091,325.3733786004342
+10,5534,Pioltello Limito,Pioltello,Pioltello,background,urban,outer_ring,47,29.040583131531328,95.53510666456815
+11,5517,Rho via Buon Gesù,Rho,Rho,background,urban,first_ring,47,33.14767868645369,103.63777107183454
+12,5609,San Giuliano Milanese via Milano,San Giuliano Milanese,San Giuliano Milanese,traffic,urban,outer_ring,47,30.772972323861957,102.1463032116782
+13,5551,Milano v.Senato,Senato,Milano,traffic,urban,core,46,33.850735934846774,98.25962215446744
+14,5507,Sesto San Giovanni v. Cesare da Sesto,Sesto San Giovanni,Sesto San Giovanni,traffic,urban,first_ring,47,36.98891745337254,100.09269055786793
+15,5520,Turbigo,Turbigo,Turbigo,background,urban,outer_ring,48,17.05155292664616,81.72795519625456
+16,5531,Milano Verziere,Verziere,Milano,traffic,urban,core,46,33.88268198085025,74.82470098919381

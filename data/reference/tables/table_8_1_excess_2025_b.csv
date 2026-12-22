@@ -1,0 +1,5 @@
+region,year,reference_ug_m3,n_municipalities,n_municipalities_pwe_above,population_in_municipalities_above,min_pwe_minus_reference,min_municipality,median_pwe_minus_reference,median_municipality,max_pwe_minus_reference,max_municipality
+study_area,2025,20,133,126,3211998.0,-1.9637868337531224,Nosate,4.543514261086585,Arese,12.703469421786592,Cinisello Balsamo
+urban_core,2025,20,1,1,1361461.0000000002,11.580979486805656,Milano,11.580979486805656,Milano,11.580979486805656,Milano
+first_ring,2025,20,23,23,626108.0,1.292942791632797,Cusago,7.938740157902487,Baranzate,11.972543343151852,Sesto San Giovanni
+outer_ring,2025,20,109,102,1224429.0,-1.9637868337531224,Nosate,3.7241140027516058,Ossona,12.703469421786592,Cinisello Balsamo

@@ -4,8 +4,12 @@
 |---|---|---|
 | `raw/` | original files, see [raw/README.md](raw/README.md) for links and licenses | only NDVI (11 MB) |
 | `derived/` | layers made by notebooks A1 and A2, input of notebooks 01–09 | yes |
-| `reference/` | values reported in the thesis, used by the check cells | yes |
+| `reference/` | `reference_values.csv`: values reported in the thesis, used by the check cells; `tables/`: the result tables of the thesis as CSV | yes |
 | `work/` | files passed between the notebooks | no, written when they run |
+
+In `reference/tables/`, `am` is the area mean, `pwe` the population-weighted exposure and `diff` their difference PWE − AM, in µg m⁻³;
+`_ci_lo` and `_ci_hi` are the limits of the 95 % interval; `b1`, `b2` and `w` are the parts between rings, between municipalities of a
+ring and within municipalities.
 
 ## Derived files
 

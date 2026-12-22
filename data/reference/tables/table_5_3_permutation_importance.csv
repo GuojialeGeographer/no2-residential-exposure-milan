@@ -1,0 +1,8 @@
+group,r2_drop_mean,r2_drop_sd,r2_drop_min,r2_drop_max,n_variables,variables,n_repeats,n_seeds
+month,1.0657926414587204,0.018092309144784,1.0286407582721324,1.0906320562833938,2,"month_sin, month_cos",10,20
+road_density,0.2243239365225477,0.0067150857255538,0.2131651145964988,0.24107243629447,7,"road_density_100m, road_density_250m, road_density_500m, road_density_1000m, road_density_1500m, road_density_2000m, road_density_3000m",10,20
+road_distance_length,0.0280267581384684,0.0028278687913837,0.0214939773086109,0.0318159552551875,8,"dist_to_motorway, dist_to_trunk, dist_to_primary, road_length_motorway, road_length_primary, road_length_residential, road_length_total, road_count",10,20
+land_use,0.0156151923759328,0.0011490304253836,0.0121897059989987,0.0175121744650016,7,"pct_residential, pct_productive, pct_infrastructure, pct_urban_green, pct_agriculture, pct_forest, pct_water",10,20
+population,0.0097270401749021,0.0006324148024941,0.0088566209343471,0.0112941878023565,1,pop_density,10,20
+location,0.0039048927495852,0.0003858559354967,0.0031884674606759,0.0046261221070116,1,dist_to_center,10,20
+vegetation,-0.0005275724811852,0.0003439167735289,-0.0011662739120293,0.0001140517993932,1,ndvi,10,20

@@ -38,7 +38,7 @@ concentrations; the upper limit of AM and the lower limit of PWE − AM depend o
 ```
 notebooks/     00 to 09, A1, A2; no2lib/ has paths, raster input/output and plot styles
 config.yml     all parameters
-data/          derived layers and reference values; links and licenses of the original data
+data/          derived layers, reference values and result tables; links and licenses of the original data
 figures/       thesis/: the figures as printed in the thesis; notebooks/: the figures written by the notebooks; sources, licenses
 scripts/       download of the original data; NDVI export
 ```
@@ -62,7 +62,7 @@ The notebooks are stored with their output and can be read without running anyth
 
 `figures/thesis/` holds the 20 figures as they appear in the thesis; they were drawn with separate, more detailed plotting code
 that is not part of this repository. `figures/notebooks/` holds the same figures drawn by the notebooks from the same data, in a
-simpler layout.
+simpler layout. `data/reference/tables/` has the result tables of the thesis as CSV files.
 
 ## How to run
 
@@ -133,7 +133,7 @@ another area without changes to the code.
 - **OpenStreetMap**: the files in `data/derived/roads/` and the layers `rivers` and `motorways_outside` of `data/derived/basemap.gpkg` are
   derivative databases of OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), and are available
   under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
-- **Results of this study** (NO₂ surfaces, model runs, reference values, figures):
+- **Results of this study** (NO₂ surfaces, model runs, reference values, tables, figures):
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for the parts the author can license; layers derived from OpenStreetMap
   stay under the ODbL. For the figures see [figures/README.md](figures/README.md).
 
