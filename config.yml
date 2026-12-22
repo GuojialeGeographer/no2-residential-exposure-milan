@@ -2,6 +2,7 @@
 crs: "EPSG:32632"                       # WGS 84 / UTM zone 32N, meters
 years: [2022, 2023, 2024, 2025]
 random_state: 42
+threads: 4                              # for the random forest; the environment variable NO2_THREADS overrides it
 seeds: [42, 101, 202, 303, 404, 505, 606, 707, 808, 909, 1010, 1111, 1212, 1313, 1414, 1515, 1616, 1717, 1818, 2020]
 
 study_area:
