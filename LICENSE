@@ -22,6 +22,8 @@ SOFTWARE.
 
 ---
 
-This license covers the code (notebooks, notebooks/no2lib, scripts). The files
-in data/ have the licenses of their sources, listed in data/README.md and
-data/raw/README.md.
+This license covers the code: notebooks, notebooks/no2lib and scripts. It does
+not cover the data and the figures. Source data and layers derived from them
+have the licenses of their sources, listed in data/README.md. Results of the
+study and figures are under CC BY 4.0 for the parts the author can license;
+layers derived from OpenStreetMap are under the ODbL 1.0. See README.md.

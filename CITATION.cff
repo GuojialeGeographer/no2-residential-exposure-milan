@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this code or the derived data, please cite this repository."
+message: "If you use this code or the results, please cite this repository, and name the data sources listed in data/README.md."
 type: software
 title: "Residential NO2 exposure in the Metropolitan City of Milan, 2022-2025: notebooks and data"
 authors:
   - family-names: Guo
     given-names: Jiale
     affiliation: Politecnico di Milano
-license: MIT
+license: MIT  # code; data and figures: see README.md
 keywords:
   - nitrogen dioxide
   - land-use regression

@@ -23,16 +23,36 @@ All rasters are in EPSG:32632 and share the origin (472000, 5060000), except tho
 | `landuse/landuse_class_10m.tif`, `industrial_sites.parquet` | land-use classes; outlines of industrial and commercial areas | DUSAF 7.0, Regione Lombardia | CC BY 4.0 |
 | `landuse/ndvi_mean_100m.tif` | mean NDVI 2022–2025 | Copernicus Sentinel-2 | Copernicus terms |
 | `population/section_idx_10m.tif`, `sections.parquet` | census section of each pixel; residents end of 2023 | ISTAT | CC BY 4.0 |
-| `external/ghap_2022.tif`, `rimm_2022.tif`, `rimm_2023.tif` | published NO₂ maps, cut to the study area | Zenodo 21777031, 19566932 | CC BY 4.0 |
+| `external/ghap_2022.tif`, `rimm_2022.tif`, `rimm_2023.tif` | published NO₂ maps, cut to the study area | Wei et al.; Heisig (Zenodo) | CC BY 4.0 |
 | `basemap.gpkg` | regions and provinces; rivers and motorways outside the study area | ISTAT; OpenStreetMap | CC BY 4.0; ODbL 1.0 |
-| `no2_surfaces_100m.tif` | modeled NO₂: four-year, yearly and seasonal means | this study | CC BY 4.0, see note |
+| `no2_surfaces_100m.tif` | modeled NO₂: four-year, yearly and seasonal means | this study | CC BY 4.0, see below |
 | `ensembles/*.parquet` | results of the repeated model runs | this study | CC BY 4.0 |
 
-**Attribution.** © OpenStreetMap contributors, data available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
-The files in `roads/` and the roads and rivers in `basemap.gpkg` are derivative databases of OpenStreetMap and stay under the ODbL.
-Land use: Regione Lombardia, DUSAF 7.0, CC BY 4.0, reclassified and rasterized. Census and boundaries: ISTAT, CC BY 4.0,
-selected and rasterized. Districts: Comune di Milano, CC BY, reprojected. Station metadata: European Environment Agency, CC BY 4.0,
-filtered. External maps: authors of the Zenodo records, CC BY 4.0, clipped. Contains modified Copernicus Sentinel data 2022–2025.
+## Attribution
 
-**Note on the surfaces.** The model uses predictors computed from OpenStreetMap. Users who redistribute the surfaces should
-also name OpenStreetMap contributors.
+**OpenStreetMap.** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), extracts by Geofabrik, 1 January 2026.
+These files are derivative databases of OpenStreetMap and are available under the
+[Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/):
+
+- `roads/road_length_10m.tif`, `roads/road_count_100m.tif`, `roads/major_roads.parquet`, `roads/roads_near_stations.parquet`;
+- the layers `rivers` and `motorways_outside` of `basemap.gpkg` (its other layers are from ISTAT).
+
+The same note is stored in the files: copyright tag of the GeoTIFFs, key `license` of the Parquet metadata, description of the
+GeoPackage layers. Notebook A1 contains the method by which they were made.
+
+**Under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, with the changes made here:
+
+- ISTAT, boundaries 2026, census sections 2021 and residents 2023: selected, numbered, rasterized;
+- Regione Lombardia, DUSAF 7.0: reclassified, rasterized, industrial sites merged;
+- European Environment Agency, station metadata: filtered to Italian NO₂ sampling points;
+- Jing Wei, Zhanqing Li, Tong Zhu, GlobalHighNO₂ 2022, [doi:10.5281/zenodo.21777031](https://doi.org/10.5281/zenodo.21777031): clipped
+  (`external/ghap_2022.tif`);
+- Johannes Heisig, European NO₂ maps 2022 and 2023, [doi:10.5281/zenodo.19566932](https://doi.org/10.5281/zenodo.19566932): clipped
+  (`external/rimm_*.tif`).
+
+**Other terms.** Comune di Milano, districts (ds379), CC BY without a stated version: reprojected. ARPA Lombardia, CC0 1.0. NDVI:
+contains modified Copernicus Sentinel data 2022–2025.
+
+**Results of this study** (`no2_surfaces_100m.tif`, `ensembles/`, `reference/`): CC BY 4.0, for the parts the author can license; layers
+derived from OpenStreetMap stay under the ODbL. The model uses road predictors computed from OpenStreetMap; name the
+OpenStreetMap contributors when you redistribute the surfaces.

@@ -1,4 +1,5 @@
-// Annual Sentinel-2 NDVI composites, 2022-2025, for the Google Earth Engine code editor.
+// Script for rebuilding annual Sentinel-2 NDVI composites, 2022-2025, in the Google Earth Engine code editor.
+// Its result was not compared pixel by pixel with the archived images in data/raw/sentinel2, from which the study starts.
 // Median of all images of a year with less than 20 % cloud, keeping the scene classes vegetation (4),
 // bare soil (5) and water (6). Exported at 100 m in UTM 32N to Google Drive.
 var box = ee.Geometry.Rectangle([8.45, 45.0, 9.55, 45.65]);

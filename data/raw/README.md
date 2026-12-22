@@ -13,16 +13,22 @@ a direct link; two need a manual step. `SHA256SUMS` lists the files used in the 
 | `istat_sections_2021/` | census sections 2021, Lombardy | [ISTAT](https://www.istat.it/storage/cartografia/basi_territoriali/2021/R03_21.zip) | CC BY 4.0 |
 | `istat_sections_2023/` | residents by section, 31 December 2023 | [ISTAT](https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip) | CC BY 4.0 |
 | `osm/` | OpenStreetMap, 1 January 2026 | Geofabrik: [nord-ovest](https://download.geofabrik.de/europe/italy/nord-ovest-260101.osm.pbf), [nord-est](https://download.geofabrik.de/europe/italy/nord-est-260101.osm.pbf) | ODbL 1.0 |
-| `sentinel2/` | annual NDVI 2022–2025, 100 m (**in the repository**) | Copernicus Sentinel-2 L2A, processed in Google Earth Engine with the rules in `scripts/ndvi_export.js` | Copernicus Sentinel data terms |
+| `sentinel2/` | annual NDVI 2022–2025, 100 m (**in the repository**) | Copernicus Sentinel-2 L2A, annual composites made in Google Earth Engine | Copernicus Sentinel data terms |
 | `comune_milano_municipi/` | the nine districts (municipi) of Milan | [Comune di Milano, ds379](https://dati.comune.milano.it/dataset/ds379-infogeo-municipi-superficie) | CC BY |
-| `external_no2/ghap/` | GHAP (GlobalHighNO₂) 2022, 0.01° | [Zenodo 21777031](https://zenodo.org/records/21777031) | CC BY 4.0 |
-| `external_no2/rimm/` | European annual NO₂ maps 2022 and 2023, 1 km | [Zenodo 19566932](https://zenodo.org/records/19566932), `COGs_no2_1km_annual_eu_v20250306.zip` | CC BY 4.0 |
+| `external_no2/ghap/` | GHAP (GlobalHighNO₂) 2022, 0.01° | Jing Wei, Zhanqing Li, Tong Zhu, [Zenodo 21777031](https://zenodo.org/records/21777031) | CC BY 4.0 |
+| `external_no2/rimm/` | European annual NO₂ maps 2022 and 2023, 1 km | Johannes Heisig, [Zenodo 19566932](https://zenodo.org/records/19566932), `COGs_no2_1km_annual_eu_v20250306.zip` | CC BY 4.0 |
+
+License text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Manual steps
 
-- **DUSAF 7.0**: download the shapefile from the Geoportale and place it as `dusaf/DUSAF7.shp` with its companion files.
+The quick path of the main README does not need them.
+
+- **DUSAF 7.0**: download the shapefile from the Geoportale and place these five files in `dusaf/`: `DUSAF7.shp`, `.shx`, `.dbf`, `.prj`,
+  `.cpg`. Coordinates in EPSG:32632, land-use code in the field `COD_TOT`.
 - **EEA metadata**: on 2026-12-22 the server answered 403 to scripted requests. Try the link in a browser and save the file as
-  `eea/PanEuropean_metadata.csv`. The Italian NO₂ stations of the file used here are in `data/derived/observations/`.
+  `eea/PanEuropean_metadata.csv` (tab-separated in spite of its name). The Italian NO₂ stations of the file used here are in `data/derived/observations/`.
 
 ## Not verified
 
@@ -34,8 +40,8 @@ a direct link; two need a manual step. `SHA256SUMS` lists the files used in the 
 - ISTAT data are under CC BY 4.0; the exact version of the terms was not checked. The file with the residents of 2023 is the one
   online on 2026-12-22.
 - The CC BY 4.0 terms of the EEA file come from the general legal notice of the EEA, not from the record of the dataset.
-- `scripts/ndvi_export.js` contains the rules by which the NDVI files were made. It was not run again to confirm that it gives
-  the same files.
+- `scripts/ndvi_export.js` is a script for rebuilding the NDVI composites. Its result was not compared with the archived images pixel by
+  pixel, and the image files do not state how they were made. Reproduction therefore starts from the four archived images.
 - The ARPA files of the script have the same values as those used here (compared on 2026-12-22), but a different SHA-256, because
   the status of missing records is written differently. The portal can also correct past values later. The values used in the
   study are in `data/derived/observations/arpa_no2_hourly.parquet`.
