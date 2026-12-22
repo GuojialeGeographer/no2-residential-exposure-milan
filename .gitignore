@@ -6,3 +6,6 @@ data/work/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# drawn by figures/code
+figures/output/

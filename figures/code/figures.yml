@@ -1,0 +1,478 @@
+# Layout and drawing parameters of the thesis figures. They change how a figure looks, never a number in it; the
+# parameters of the study are in config.yml in the main folder.
+# Units, unless a key says otherwise: _mm and all layout blocks = millimeters on the page; lw, _pt = points;
+# _pt2 = marker area in square points (the s of matplotlib); xy, extent = meters in EPSG:32632.
+
+# ---------------------------------------------------------------- common to all figures
+width_mm: 160                        # text width of the thesis
+font: "Times New Roman"              # the environment variable NO2_FONT overrides it
+font_pt: 7.5
+title_pt: 8.5                        # panel titles and headings of legends
+axis_lw: 0.5
+dpi: 600                             # resolution of the PNG files
+canvas_dpi: 254                      # 10 pixels per millimeter while the layout is computed
+blue: "#0072B2"                      # frames of zoomed areas and their leaders
+station_colors: {traffic: "#D55E00", background: "#0072B2"}
+station_markers: {traffic: "^", background: "o"}
+ring_colors: {urban_core: "#E69F00", first_ring: "#CC79A7", outer_ring: "#56B4E9"}
+threshold_names: {10: "WHO guideline", 20: "EU 2030 limit", 40: "Current EU limit"}
+# station names as printed; the numbers of the stations follow their alphabetical order
+station_names: {5554: "Arconate", 9999: "Cassano d’Adda", 5532: "Cinisello Balsamo", 5547: "Cormano", 5542: "Liguria",
+                5549: "Magenta", 5504: "Marche", 5548: "Motta Visconti", 10279: "Pascal", 5534: "Pioltello", 5517: "Rho",
+                5609: "San Giuliano Milanese", 5551: "Senato", 5507: "Sesto San Giovanni", 5520: "Turbigo", 5531: "Verziere"}
+
+concentration:                       # seven classes of NO2, used by all concentration maps except 5.4
+  breaks: [15, 20, 25, 30, 35, 40]
+  colors: ["#ffffd4", "#fee391", "#fdc040", "#f88f1c", "#d95f0e", "#a83c04", "#662506"]
+  labels: ["< 15", "15–20", "20–25", "25–30", "30–35", "35–40", "≥ 40"]
+
+landuse:                             # codes = classes of landuse_class_10m.tif; "|" is a line break
+  - {codes: [1], color: "#E2957B", label: "Residential fabric"}
+  - {codes: [2], color: "#9F8AC0", label: "Production, services and transport"}
+  - {codes: [3], color: "#5F5F5F", label: "Extraction, disposal, construction|and derelict land"}
+  - {codes: [4], color: "#BFE0A3", label: "Urban green and recreation"}
+  - {codes: [5], color: "#F7F2D6", label: "Agricultural land"}
+  - {codes: [6], color: "#3B8763", label: "Woodland and semi-natural areas"}
+  - {codes: [7, 8], color: "#86BCE6", label: "Wetlands and water bodies"}
+
+chart:                               # the statistical charts
+  legend: {top_mm: 0.6, columnspacing: 2.0, handlelength: 1.8}
+  panel_label_mm: [-9.5, 1.5]        # panel letter, from the upper left corner of the axes
+  grid: {color: "#ececec", lw: 0.5}
+  ref_line: {color: "#8f8f8f", lw: 0.5, dash: [3, 2]}
+  threshold_line: {color: "#8f8f8f", lw: 0.6, dash: [3, 2]}
+  threshold_text: {color: "#4d4d4d", pad_mm: 0.8}
+  year_line: {color: "#d9d9d9", lw: 0.5}
+  diagonal: {color: "#4d4d4d", lw: 0.6}
+  interval: {color: "#4d4d4d", lw: 0.6, cap_mm: 1.2}         # 95 % intervals and their caps
+  tick_pad_pt: 2.5                   # distance of labels on an axis without tick marks
+  # annual limits drawn as reference lines in the monthly charts 3.2 and 5.3
+  annual_limits:
+    - {value: 20, color: "#4d4d4d", lw: 0.5, dash: [2.0, 1.5]}
+    - {value: 10, color: "#4d4d4d", lw: 0.6, dash: [0.6, 1.2]}
+  ring_lines:                        # line styles that also separate the rings without color
+    study_area: {dash: [], marker: "o"}
+    urban_core: {dash: [], marker: "o"}
+    first_ring: {dash: [4.0, 1.6], marker: "s"}
+    outer_ring: {dash: [4.0, 1.3, 1.0, 1.3], marker: "^"}
+  ring_hatches: {urban_core: "", first_ring: "//////", outer_ring: "......"}
+
+# ---------------------------------------------------------------- common to the maps
+map:
+  colors: {outline: "#1a1a1a", municipality: "#8f8f8f"}
+  frame_lw: 0.6
+  # extent of the maps of the whole area: center and half size of a sheet of 111 x 91.5 mm at 1:640,000
+  center: [510000.0, 5027750.0]
+  size_mm: [111.0, 91.5]
+  scale: 640000
+  overview_mm: {left: 8.5, top: 2.0, bottom: 7.0, legend_gap: 4.0, legend_w: 35.5}
+  title_dy_mm: 1.0                   # panel title above the map frame
+  # drawn size of a station: diameter times these factors, and a white halo that is wider than the outline
+  station_symbol: {triangle_scale: 1.12, triangle_area: 0.62, circle_area: 0.72, halo_extra: 0.56}
+  close_stations: [5551, 5531]       # Senato and Verziere, less than 1 km apart: smaller symbols
+  north_xy: [478300, 5050200]        # foot of the north arrow
+  scalebar_xy: [475600, 5002300]     # zero of the scale bar
+  scalebar_km: [0, 10, 20]
+  municipality_lw: 0.25
+  outline_lw: 0.9
+  ring_lw: 0.75
+  ring: {color: "#1a1a1a", dash: [3.2, 1.6], halo_extra: 0.3}
+  station_lw: 0.6
+  graticule: {tick_mm: 1.0, pad_mm: 0.4, lw: 0.5}
+  north: {h_mm: 4.6, half_width: 0.26, notch: 0.26, lw: 0.4, label_gap_mm: 0.4}     # half width and notch: share of the height
+  scalebar: {lw: 0.7, tick_mm: 1.0, label_gap_mm: 0.35, unit_gap_mm: 1.6, unit_gap_per_digit: 0.45,
+             mask_mm: {left: 1.2, below: 0.8, extra_w: 7.5, h: 5.2}}                 # white box behind the bar
+  patch_edge: {color: "#555555", lw: 0.3}
+  legend: {handlelength: 1.5, handleheight: 0.95, labelspacing: 0.42, handletextpad: 0.6, block_gap_mm: 3.0,
+           row_handletextpad: 0.5, row_columnspacing: 1.2}
+  legend_station: {edge_lw: 0.6, traffic_extra: 0.5, size: 5.2}
+  # base map: roads, rivers and provinces; casing = extra width of a white line underneath
+  motorway: {color: "#4d4d4d", lw: 0.55, casing: 0.3}
+  main_road: {color: "#5e5e5e", lw: 0.3, casing: 0.25}
+  motorway_outside: {color: "#c2c2c2", lw: 0.45}
+  river: {color: "#3d85c6", lw: 0.6, casing: 0.3, label_color: "#2f6fae"}
+  province: {color: "#c4c4c4", lw: 0.4, label_color: "#7a7a7a"}
+  label_halo: 1.6
+  # position of the names (centers); rot in degrees
+  province_labels:
+    - {name: "VARESE", xy: [484800, 5052100]}
+    - {name: "MONZA E|BRIANZA", xy: [514000, 5053250]}
+    - {name: "NOVARA|(Piedmont)", xy: [479300, 5028550]}
+    - {name: "PAVIA", xy: [512300, 5008550]}
+    - {name: "LODI", xy: [539350, 5016250]}
+    - {name: "CREMONA", xy: [543450, 5026400], rot: 90}
+  river_labels:
+    - {name: "Ticino", xy: [484100, 5023950], rot: 0}
+    - {name: "Adda", xy: [541900, 5035300], rot: 0}
+    - {name: "Lambro", xy: [530600, 5008550], rot: -52}
+  exclave_label: {name: "San Colombano al Lambro|(exclave)", xy: [523250, 5002600]}
+  exclave_leader: {lw: 0.4, gap_mm: 0.3, inset_m: 300}     # ends this far inside the municipality
+  # towns: the name stands at a point inside the municipality ("rep" = its representative point), or offset_mm away from it
+  # with a short leader
+  towns:
+    - {label: "Milan", municipality: "Milano", anchor: [510300, 5035900], bold: true}
+    - {label: "Legnano", municipality: "Legnano", anchor: rep}
+    - {label: "Rho", municipality: "Rho", anchor: [504300, 5043400]}
+    - {label: "Magenta", municipality: "Magenta", anchor: rep, offset_mm: [0.0, -1.1]}
+    - {label: "Abbiategrasso", municipality: "Abbiategrasso", anchor: [494300, 5027300]}
+    - {label: "Melzo", municipality: "Melzo", anchor: rep}
+  town_leader: {lw: 0.4, gap_mm: 0.3}
+  leader_halo: 1.0
+
+# ---------------------------------------------------------------- one block per figure
+fig3_1:                              # laid out by QGIS, see fig3_1_qgis_layout.py
+  map_mm: {x: 6.5, y: 2.0, w: 117.0}           # the extent is the one of the block "map"
+  label_offset_mm: [1.9, 0.0]        # station number, from the center of the symbol
+  label_offsets_mm:                  # exceptions: sensor: [dx, dy, alignment]
+    5554: [0.4, -2.7, center]
+    9999: [-0.2, 2.7, center]
+    5532: [-2.0, 0.6, right]
+    5547: [-0.4, 2.7, center]
+    5542: [-1.6, 0.6, right]
+    5504: [-1.6, 0.6, right]
+    5534: [1.5, -1.9, left]
+    5517: [-1.9, 0.6, right]
+    5609: [0.2, -2.7, center]
+    5507: [0.1, -2.7, center]
+    10279: [1.5, 1.5, left]
+    5548: [-2.1, 2.8, center]
+  leader_offsets_m: {5551: [-2180, 770], 5531: [2190, -990]}   # the two close stations: number at the end of a leader
+  leader_fraction: 0.6               # the leader ends at this share of the offset
+  north_xy: [478300, 5056300]
+  scalebar_xy: [475500, 5005800]
+  # column of the locator maps: its limits, widths of the maps, gaps, distance of the arrows from maps and text
+  locator_mm: {col_x0: 126.0, col_x1: 159.7, lombardy_w: 31.0, italy_w: 22.5, title_h: 4.2, gap_title_bar: 0.4,
+               north_inset: 1.6, arrow_gap: 0.8, arrow_tail_gap: 1.5, arrow_head_overshoot: 1.0}
+  roads:
+    motorway: {core: "#5B1F0A", core_mm: 0.46, casing: "#ffffff", casing_mm: 0.80}
+    trunk_primary: {core: "#454545", core_mm: 0.19, casing: "#ffffff", casing_mm: 0.38}
+  colors: {ink: "#000000", river: "#2171B5", motorway_outside: "#C4A593", study_area: "#D55E00", lombardy: "#BDBDBD",
+           italy_rest: "#DEDEDE", province: "#8a8a8a", municipality: "#5a5a5a", province_label: "#707070"}
+  symbols:
+    traffic: {fill: "#000000", outline: "#ffffff", size_mm: 2.5, outline_mm: 0.15, small_size_mm: 0.70, small_outline_mm: 0.10}
+    background: {fill: "#ffffff", outline: "#000000", halo_size_mm: 2.6, size_mm: 1.9, outline_mm: 0.45}
+
+fig3_2:
+  layout: {left: 12.0, right: 1.5, top: 9.0, bottom: 7.0, gap: 3.0, vgap: 6.2, panel_h: 19.0, ncol: 4}
+  y_step: 20
+  line_lw: 0.8
+  marker_pt2: 2.2
+  legend_marker: {traffic: 2.6, background: 2.4}
+  title_marker: {size: 5.0, edge: 0.4, gap_mm: 1.2}          # station symbol after the panel title
+
+fig4_1:
+  height: 195.0
+  rows: {gaps: [4.5, 4.0, 5.0], r1: 35.0, r2: 50.5, r3: 52.0}                        # the fourth row takes the rest
+  cols: {row2: [43.0, 53.0, 55.0], row3: [42.0, 52.0, 57.0], row4_left: 42.0, gap: 4.5, findings: [41.0, 38.5]}
+  card_thumb_h: 13.9                 # small maps of box 01
+  linkage_window_w: 17.0             # the two windows of box 06
+  support_map_h: 10.0                # box 08
+  findings_map_h: 19.5               # box 09
+  bus_fraction: 0.35                 # height of the branching line between rows 1 and 2
+  chain_offset: 8.0                  # start of the arrow from box 07 to box 08
+  colors: {panel: "#EDEDED", tag: "#1f1f1f", ink: "#111111", subbox: "#8a8a8a", outline: "#222222", study_fill: "#f3f3f3",
+           kept: "#dbe7f3", dropped: "#08306b", interval: "#4d4d4d"}
+  body_pt: 7.0
+  tag_pt: 10.5
+  formula_pt: 8.5
+  road_ramp: ["#f4f4f4", "#9a9a9a", "#1f1f1f"]
+  residential_ramp: ["#fbf3ef", "#E2957B", "#8f3b25"]
+  population_colors: ["#ffffd9", "#dff2ad", "#97d6b9", "#40b5c4", "#1f80b8", "#24419a", "#081d58"]
+  population_breaks_km2: [100, 500, 1000, 2500, 5000, 10000]
+  ndvi_range: [0.15, 0.75]
+  clip_percentiles: {upper: 99, lower_log_population: 5}     # color limits of the stacked layers in box 03
+  population_window: [525000.0, 5036250.0, 528000.0, 5040750.0]
+  support_window: [525000.0, 5039000.0, 526000.0, 5040000.0]
+  held_out_station: 5549             # an example, not a result
+  held_out_circle_m: 3500
+  station_pt2: {normal: 2.2, held_out: 5.0, rings: 4.0, findings: 9.0}
+  stack_months: [[2022, 1], [2023, 7], [2025, 12]]
+  scatter: {lim: [0, 80], ticks: [0, 40, 80], marker_pt2: 1.8, alpha: 0.75, size: 16.0}
+  share_ylim: [90, 100]
+  share_yticks: [90, 95, 100]
+  findings_xlim: [17.0, 34.0]
+
+fig5_1:
+  layout: {left: 11.0, gap: 14.0, right: 2.0, top: 9.0, bottom: 12.0}
+  axis_step: 10
+  means_step: 5
+  means_range: [15, 45]
+  month_marker: {area_pt2: 5, alpha: 0.75}
+  mean_marker_pt2: 16
+  legend_marker: 4.0
+  label_offset_mm: [1.3, 0.0, left]
+  label_offsets_mm:                  # exceptions: station number: [dx, dy, alignment]
+    15: [-1.3, 0.0, right]
+    1: [-1.3, -0.3, right]
+    8: [1.3, 0.6, left]
+    6: [-1.3, 0.0, right]
+    10: [0.0, -2.0, center]
+    9: [-1.3, 0.4, right]
+    2: [0.0, -2.0, center]
+    12: [0.0, 2.0, center]
+    4: [1.3, -0.4, left]
+    13: [1.3, -0.4, left]
+    16: [1.3, 0.5, left]
+    7: [0.0, 2.0, center]
+
+fig5_2:
+  zoom_pad_m: {w: 900, s: 900, e: 1500, n: 2900}             # panel (b): bounding box of the city of Milan plus these margins
+  station_mm: {main: 2.1, main_small: 0.62, zoom: 2.4, zoom_small: 1.25, small_lw: 0.48, small_halo: 0.12}
+  titles: {main: "(a) Metropolitan City of Milan", zoom: "(b) Core and surroundings"}
+  zoom_box_lw: 0.8
+  zoom_leader_lw: 0.5
+  label_positions: {"CREMONA": [543450, 5031000, center], "Adda": [541900, 5036700, center]}
+  legend_station: {fill: "#bdbdbd", traffic: 5.7, background: 5.2}
+  zoom_scalebar: {km: [0, 2, 4], dx_mm: 19.0, below_mm: 9.0}  # below the map, dx from its right edge
+  layout: {top: 9.5, left: 8.5, main_w: 98.0, zoom_gap: 8.5, right: 1.5, bottom: 6.5, legend_top_gap: 11.5,
+           legend_col2_x: 0.415, legend_block_gap: 1.0, legend_bottom: 1.0}
+  legend_labelspacing: 0.32
+  legend_handlelength: 1.7
+
+fig5_3:
+  layout: {height: 66.0, left: 11.0, right: 2.0, top: 11.0, bottom: 7.0}
+  line: {lw: 1.0, marker: 1.8, legend_marker: 2.4, handlelength: 3.2}
+  y_step: 10
+  x_pad: [0.8, 0.2]                  # in months
+  minor_tick_pt: 1.5
+  legend_columnspacing: 1.4
+  season_names: {DJF: "Win", MAM: "Spr", JJA: "Sum", SON: "Aut"}
+  season_fills: {DJF: "#dce4ee", JJA: "#f6ecd9"}
+  season_pad_mm: 0.8
+
+fig5_4:
+  titles: {spring: "(a) Spring (March–May)", summer: "(b) Summer (June–August)", autumn: "(c) Autumn (September–November)",
+           winter: "(d) Winter (December–February)"}
+  north: {xy: [478300, 5048200], h_mm: 4.2}
+  # nine classes: the seven of the other maps, continued to 50
+  breaks: [15, 20, 25, 30, 35, 40, 45, 50]
+  colors: ["#ffffd4", "#fee391", "#fdc040", "#f88f1c", "#d95f0e", "#a83c04", "#7a2a03", "#4f1a02", "#2b0d01"]
+  labels: ["< 15", "15–20", "20–25", "25–30", "30–35", "35–40", "40–45", "45–50", "≥ 50"]
+  station_mm: {size: 1.38, small: 0.40, lw: 0.5, small_lw: 0.28, small_halo: 0.08}
+  municipality_lw: 0.2
+  ring_lw: 0.6
+  legend_station_size: 4.4
+  label_positions:                   # [x, y, alignment, other text]
+    "NOVARA|(Piedmont)": [480300, 5029500, center, "NOVARA"]
+    "CREMONA": [542700, 5026400, center]
+    "PAVIA": [509500, 5011300, center]
+    exclave: [524000, 5003400, center, "San Colombano|al Lambro|(exclave)"]
+    "Lambro": [528920, 5012600, center]
+  town_offsets_mm: {"Magenta": [2.5, -0.8]}
+  layout: {legend_h: 20.0, top: 7.5, left: 8.5, right: 0.8, bottom: 7.0, gap: 7.0, vgap: 12.0}
+  legend: {x: 0.053, rows_y: [0.98, 0.47, 0.22], handlelength: 1.3, columnspacing: [0.8, 1.4]}
+
+fig5_5:
+  layout: {height: 66.0, left: 13.0, right: 2.0, top: 7.5, bottom: 5.5, gap: 15.0, panel_b_w: 40.0}
+  factor: {marker: 3.6, lw: 0.8, capsize: 2.0, dx: 0.06, label_dx_mm: 1.6}           # dx in years
+  station_points: {dx: -0.24, point_mm: 1.15, area_pt2: 6.0, alpha: 0.75, max_half_width_mm: 3.2}
+  legend: {handlelength: 1.2, columnspacing: 1.2, marker: 3.0}
+  ylim: [0.80, 1.25]
+  y_step: 0.05
+  x_pad: 0.5
+  network: {marker: 3.6, edge_lw: 0.9, lw: 0.8, label_dy_mm: 1.2, ylim: [26, 36], y_step: 2}
+
+fig6_1:
+  layout: {height: 60.0, left: 17.0, right: 3.0, top: 11.0, bottom: 10.5}
+  bar_lw: 1.6
+  marker: {area_pt2: 26, edge_lw: 1.0, legend: 4.2}
+  interval: {am: -0.25, pwe: 0.25, marker: 3.0}              # offset from the row (rows are 1 apart)
+  x_tick: 2
+  x_margin: 0.8
+  y_pad: 0.6
+
+fig6_2:
+  layout: {height: 70.0, left: 12.0, right: 3.0, top: 11.0, bottom: 10.5}
+  xlim: [5, 45]
+  x_tick: 5
+  level_step: 0.1                    # the curves are evaluated at steps of 0.1 µg m-3
+  lw: {study_area: 1.4, ring: 1.0}
+  legend: {columnspacing: 1.6, handlelength: 3.2}
+
+fig6_3:
+  layout: {height: 54.0, left: 11.0, gap: 16.0, right: 2.0, top: 5.0, bottom: 6.0}
+  line_lw: 0.8
+  marker: {circle: 4.0, square: 3.6, edge_lw: 1.0}
+  dx: {am: -0.08, pwe: 0.08}         # in years
+  y_step: 10
+  share_ylim: [90, 100]
+  share_y_step: 2
+  share_headroom: 0.4
+  x_pad: 0.4
+  legend: {handlelength: 2.0, borderaxespad: 0.3}
+  limit_label_mm: [-0.8, -0.8]
+
+fig6_4:
+  ring_lw: 0.9
+  legend_labelspacing: 0.36
+  legend_handlelength: 2.0
+  extremes:                          # names of the municipalities with the lowest and the highest value
+    lowest: {xy: [475100, 5038300], va: top}
+    highest: {xy: [524300, 5052700], va: center}
+
+fig6_5:
+  extent: [502300, 5025100, 522700, 5043400]                 # panel (b)
+  layout: {left: 8.5, top: 5.0, a_w: 46.0, gap_ab: 6.0, right: 6.0, legend_dy: 7.0, legend_w: 36.0, band_dy: 6.0, band_h: 12.5,
+           band_gap: 4.0}
+  leader_lw: 0.5
+  overview:                          # panel (a)
+    extent: [475500, 4993000, 544600, 5055900]
+    municipality_lw: 0.15
+    outline_lw: 0.7
+    milan_lw: 1.0
+    box_lw: 0.8
+    north: {xy: [480000, 5003800], h_mm: 3.4}
+    scalebar: {xy: [477500, 4995500], km: [0, 10]}
+    label_positions: {exclave: [523500, 5000300, right, "San Colombano|al Lambro|(exclave)"]}
+    drop_longitude: "9°30′E"         # would lie under the leader to panel (b)
+  municipio_lw: 0.6
+  neighbor_lw: 0.25
+  number: {pt: 9.0, halo: 2.0}
+  value: {pt: 7.5, dy_mm: 3.6, halo: 1.6}
+  north_xy: [503700, 5027900]
+  scalebar: {xy: [503300, 5026100], km: [0, 2, 4]}
+  legend_labelspacing: 0.36
+  bands:                             # panel (c)
+    layout: {height: 38.0, left: 13.0, right: 13.0, bottom: 10.5, legend_top: 4.5}
+    bar_color: "#d9d9d9"
+    bar_width_km: 0.7
+    point_dx_mm: 1.1                 # AM is moved to the left and PWE to the right, so that both can be seen
+    share_ticks: [0, 5, 10, 15, 20, 25]
+    conc_lim: [18, 40]
+    conc_ticks: [20, 25, 30, 35, 40]
+    marker: 4.0
+    edge_lw: 1.0
+
+fig6_6:
+  layout: {height: 48.0, left: 52.0, right: 13.0, top: 7.0, bottom: 10.5}
+  marker: 4.2
+  value_column_mm: 11.0              # right edge of the printed values, from the axes
+  x_step: 5
+  y_pad: 0.6
+  legend_handlelength: 1.2
+
+fig7_1:
+  colors: {b1: "#08519C", b2: "#6BAED6", w: "#B35806"}
+  text_colors: {b1: "white", b2: "black", w: "white"}
+  layout: {left: 26.0, right: 2.0, top: 7.0, bottom: 10.5, row: 8.0}
+  bar: {height: 0.64, step: 1.5, group_gap: 0.2, edge_lw: 0.4}                       # in units of the row height
+  x_step: 2
+  x_limit_step: 0.25
+  y_pad: 1.0
+  legend_handlelength: 1.4
+  total_marker: 2.4
+
+fig7_2:
+  point_mm: 1.3
+  point_area_scale: 0.80             # drawn area, smaller than the area reserved for a point
+  point_edge_lw: 0.25
+  swarm_half_width: 0.45
+  median: {lw: 1.0, half_height: 0.42, legend_size: 6.0}
+  ticks: {pwe: 2.0, diff: 1.0}
+  layout: {left: 30.0, right: 3.0, top: 8.0, gap: 15.0, bottom: 11.5, panel_h: 40.0}
+  panel_label_mm: [1.0, 0.5]
+  leader: {lw: 0.4, color: "#4d4d4d"}
+  names:                             # labeled municipalities: [name, dx_mm, dy_mm, alignment]
+    pwe:
+      - ["Milano", -5.0, 0.0, right]
+      - ["Sesto San Giovanni", -2.5, 4.0, right]
+      - ["Cinisello Balsamo", -2.5, 4.0, right]
+      - ["Nosate", 2.5, 4.0, left]
+    diff:
+      - ["Milano", 5.0, 0.0, left]
+      - ["Abbiategrasso", -2.5, -4.0, right]
+      - ["San Giuliano Milanese", 2.5, 4.0, left]
+      - ["Baranzate", 2.5, 4.0, left]
+
+fig7_3:
+  n: 4                               # municipalities with the largest contribution
+  pad_frac: 0.06                     # margin around the municipality, share of its size
+  pop_breaks: [1, 10, 25, 50, 100, 200]
+  pop_colors: ["#f2f2f2", "#cfdcec", "#9ebcda", "#8c96c6", "#8c6bb1", "#88419d", "#6e016b"]
+  pop_labels: ["< 1", "1–10", "10–25", "25–50", "50–100", "100–200", "≥ 200"]
+  boundary_lw: {shown: 0.9, other: 0.35}
+  graticule: {steps_min: [1, 2, 5, 10], min_label_mm: {lon: 9.5, lat: 10.0}}         # smallest step whose labels are this far apart
+  layout: {left: 8.5, right: 0.8, top: 6.0, gap: 2.0, pair_gap: 8.5, vgap: 10.5, bottom: 6.0, legend_gap: 4.0, first_legend_w: 33.0}
+  # scale bar in a free corner of the right-hand map; shorter bars are tried when the first does not fit
+  scalebar: {km: {small: [0, 1, 2], large: [0, 2, 4], xlarge: [0, 2.5, 5]}, large_above_km: 9, xlarge_above_km: 15,
+             shorter: [[0, 1, 2], [0, 1], [0, 0.5, 1], [0, 0.5]], margin_mm: 0.8, station_gap_mm: 1.5}
+  north_mm: {box: 9.0, h: 4.0, label_room: 3.6}
+  lines_dx: 24.5                     # legend of lines, from the legend of residents
+  legend_labelspacing: 0.34
+  legend_handlelength: 1.6
+  legend_station: {fill: "#bdbdbd", size: 4.8}
+  station: {size_mm: 1.9, lw: 0.5, small_mm: 0.62, small_lw: 0.48, small_halo: 0.12, edge_margin_mm: 1.4}
+  names: {halo: 1.5, margin_mm: 0.6, gap_mm: 0.9, marker_halo_mm: 0.2, inset: 0.05, min_area_m2: 400000, grid_n: 16, max_candidates: 40}
+  locator: {w: 24.0, dx: 2.5, fill: "#e6e6e6", outline_lw: 0.4, core_lw: 0.3, box_lw: 0.7, leader_lw: 0.4, label_dist: 3.0,
+            label_side: [left, right, left, top], label_halo: 1.6}
+
+fig7_4:
+  breaks: [-6, -4, -2, 2, 4, 6]
+  colors: ["#2166ac", "#67a9cf", "#d1e5f0", "#f7f7f7", "#fddbc7", "#ef8a62", "#b2182b"]
+  labels: ["< −6", "−6 to −4", "−4 to −2", "−2 to 2", "2 to 4", "4 to 6", "≥ 6"]
+  road_lw: {motorway: 0.45, trunk: 0.3, primary: 0.3}
+  ink: "#1a1a1a"
+  industry: {lw: 0.35, color: "#00664E"}
+  # "+" and "−" in the largest areas beyond the threshold; an area is a group of touching cells
+  signs: {threshold: 4, n: 4, min_cells: 30, font_pt: 10.0, badge_mm: 3.2, badge_lw: 0.6, outline_gap_mm: 0.3, legend_size: 6.0}
+  municipality_lw: 0.2
+  ring_lw: 0.6
+  town_anchors: {"Legnano": [492000, 5046700]}
+  layout: {extra_h: 8.5, legend_gap: 2.5}
+  legend_labelspacing: {classes: 0.3, signs: 0.55, lines: 0.45}
+  legend_handlelength: 1.6
+  profile:                           # small chart of the radial profile
+    layout: {dx: 7.0, bottom_up: 19.0, height: 23.0, right: 1.5}
+    xlim_km: 45
+    x_step: 10
+    y_step: 5
+    marker: 2.0
+    marker_edge: 0.5
+    line_lw: 0.9
+    line_color: "#b2182b"
+    legend_xy: [140.5, 14.0]
+
+fig8_1:
+  layout: {height: 64.0, left: 13.0, right: 3.0, top: 7.0, bottom: 10.5}
+  reference: 20
+  bin: 1.0
+  bar_edge_lw: 0.3
+  zero_line_lw: 0.8
+  zero_label_dy_mm: -0.6
+  y_step: 50                         # thousand residents
+  legend_handlelength: 1.4
+
+figA_1:
+  percentiles: [1, 99]               # color range, unless a predictor has "fixed" or "log"
+  zero_floor: 0.02                   # the range starts at 0 if the lower percentile is below this share of the upper one
+  layout: {left: 1.5, right: 1.5, gap: 2.6, ncol: 5, pad_m: 1500, title_h: 8.6, bar_gap: 0.8, bar_h: 1.3, below: 4.6, bottom: 0.5,
+           bar_inset: 1.0, title_inset: 0.6}
+  north_mm: {dx: 19.0, dy: 1.0, h: 2.8}                      # first map only, from its lower left corner
+  scalebar: {dx_mm: 1.6, dy_mm: 1.4, km: [0, 20]}
+  outline_lw: 0.5
+  names:                             # first line, second line, unit and factor from the unit of the data
+    ndvi: {name: "NDVI"}
+    pop_density: {name: "Population density", unit: "10$^3$ residents km$^{-2}$", scale: 0.001, log: [0.05, 20]}
+    dist_to_motorway: {name: "Distance to", sub: "motorway", unit: "km", scale: 0.001}
+    dist_to_trunk: {name: "Distance to", sub: "trunk road", unit: "km", scale: 0.001}
+    dist_to_primary: {name: "Distance to", sub: "primary road", unit: "km", scale: 0.001}
+    road_length_motorway: {name: "Motorway length", sub: "500 m window", unit: "km", scale: 0.001}
+    road_length_primary: {name: "Primary road length", sub: "500 m window", unit: "km", scale: 0.001}
+    road_length_residential: {name: "Resid. road length", sub: "500 m window", unit: "km", scale: 0.001}
+    road_length_total: {name: "Total road length", sub: "500 m window", unit: "km", scale: 0.001}
+    road_count: {name: "Distinct OSM ways", sub: "500 m window", unit: "count"}
+    road_density_100m: {name: "Road density", sub: "100 m", unit: "km km$^{-2}$"}
+    road_density_250m: {name: "Road density", sub: "250 m", unit: "km km$^{-2}$"}
+    road_density_500m: {name: "Road density", sub: "500 m", unit: "km km$^{-2}$"}
+    road_density_1000m: {name: "Road density", sub: "1,000 m", unit: "km km$^{-2}$"}
+    road_density_1500m: {name: "Road density", sub: "1,500 m", unit: "km km$^{-2}$"}
+    road_density_2000m: {name: "Road density", sub: "2,000 m", unit: "km km$^{-2}$"}
+    road_density_3000m: {name: "Road density", sub: "3,000 m", unit: "km km$^{-2}$"}
+    pct_residential: {name: "Residential land", sub: "DUSAF 11", unit: "%", scale: 100, fixed: [0, 100]}
+    pct_productive: {name: "Productive land", sub: "DUSAF 12", unit: "%", scale: 100, fixed: [0, 100]}
+    pct_infrastructure: {name: "Extraction land", sub: "DUSAF 13", unit: "%", scale: 100}
+    pct_urban_green: {name: "Urban green", sub: "DUSAF 14", unit: "%", scale: 100}
+    pct_agriculture: {name: "Agricultural land", sub: "DUSAF 2", unit: "%", scale: 100, fixed: [0, 100]}
+    pct_forest: {name: "Woodland", sub: "DUSAF 3", unit: "%", scale: 100, fixed: [0, 100]}
+    pct_water: {name: "Water bodies", sub: "DUSAF 5", unit: "%", scale: 100}
+    dist_to_center: {name: "Distance to", sub: "city center", unit: "km", scale: 0.001}
