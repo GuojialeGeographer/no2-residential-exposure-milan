@@ -39,8 +39,9 @@ concentrations; the upper limit of AM and the lower limit of PWE − AM depend o
 notebooks/     00 to 09, A1, A2; no2lib/ has paths, raster input/output and plot styles
 config.yml     all parameters
 data/          derived layers, reference values and result tables; links and licenses of the original data
-figures/       thesis/: the figures as printed in the thesis; notebooks/: the figures written by the notebooks; sources, licenses
-scripts/       download of the original data; NDVI export
+figures/       thesis/: the figures as printed in the thesis; code/: the scripts that draw them; notebooks/: the figures written by
+               the notebooks; sources, licenses
+scripts/       download of the original data; NDVI export; data files made only for the figures
 ```
 
 | notebook | content | figures |
@@ -60,9 +61,8 @@ scripts/       download of the original data; NDVI export
 
 The notebooks are stored with their output and can be read without running anything.
 
-`figures/thesis/` holds the 20 figures as they appear in the thesis; they were drawn with separate, more detailed plotting code
-that is not part of this repository. `figures/notebooks/` holds the same figures drawn by the notebooks from the same data, in a
-simpler layout. `data/reference/tables/` has the result tables of the thesis as CSV files.
+`figures/thesis/` holds the 20 figures as they appear in the thesis, `figures/code/` the scripts that draw them.
+`figures/notebooks/` holds the same figures drawn by the notebooks from the same data, in a simpler layout. `data/reference/tables/` has the result tables of the thesis as CSV files.
 
 ## How to run
 
@@ -122,6 +122,22 @@ that is, relative for values above 1 and absolute for smaller ones.
 The limit is 0.01. Only the single predictions in 03 and the values of single cells in 04 have a limit of 0.05.
 
 With `NO2_STRICT=1` small differences also stop the notebook.
+
+**Figures of the thesis**, from the data in the repository, from the main folder; no notebook has to be run before:
+
+```bash
+python figures/code/draw.py --compare
+```
+
+This writes PDF and PNG files to `figures/output/` and compares them with `figures/thesis/`. It takes about 1 minute and up to
+6 GB of memory (Apple M2 Ultra, four figures at a time). The font Times New Roman must be installed. Figure 3.1 is laid out by
+QGIS 3.44 and is skipped, with a message, unless the path of `qgis_process` is given, for example on macOS:
+
+```bash
+python figures/code/draw.py --compare --qgis /Applications/QGIS.app/Contents/MacOS/qgis_process
+```
+
+[figures/README.md](figures/README.md) has the details.
 
 The notebooks are written for this study area and period; `config.yml` documents the parameters and is not meant for transfer to
 another area without changes to the code.
