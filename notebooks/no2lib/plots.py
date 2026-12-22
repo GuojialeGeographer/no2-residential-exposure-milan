@@ -59,7 +59,7 @@ def figure(width_mm, height_mm, *args, **kw):
 
 
 def finish(fig, name):
-    """Save a figure as PNG in figures/ and show it."""
+    """Save a figure as PNG in figures/notebooks/ and show it."""
     fig.savefig(FIGURES / f"{name}.png", bbox_inches="tight", pad_inches=0.03)
     plt.show()
 
@@ -126,15 +126,20 @@ def lines(ax, geometries, color, lw, *, z=5, ls="-", casing=0.0):
     ax.add_collection(LineCollection(segments, colors=color, linewidths=lw, linestyles=[ls], zorder=z))
 
 
-def clip_to(ax, artist, geometry):
-    """Hide the parts of an image outside a polygon."""
+def path_of(geometry):
+    """Matplotlib path of a polygon."""
     verts, codes = [], []
     for poly in getattr(geometry, "geoms", [geometry]):
         for ring in [poly.exterior, *poly.interiors]:
             xy = np.asarray(ring.coords)
             verts.extend(xy)
             codes += [Path.MOVETO] + [Path.LINETO] * (len(xy) - 2) + [Path.CLOSEPOLY]
-    patch = PathPatch(Path(verts, codes), transform=ax.transData, fc="none", ec="none")
+    return Path(verts, codes)
+
+
+def clip_to(ax, artist, geometry):
+    """Hide the parts of an image outside a polygon."""
+    patch = PathPatch(path_of(geometry), transform=ax.transData, fc="none", ec="none")
     ax.add_patch(patch)
     artist.set_clip_path(patch)
 
@@ -226,22 +231,29 @@ def place_names(ax, towns=True, outside=True, size=7.5, move={}):
                 path_effects=HALO, linespacing=1.0)
 
 
-def north_and_scale(ax, north=(478300, 5048500), scale=(475800, 5001000), km=(0, 10, 20)):
-    """North arrow at `north` and scale bar from `scale`, both in map coordinates."""
+def north_and_scale(ax, north=(478300, 5048500), scale=(475800, 5001000), km=(0, 10, 20), box=None, unit=None, size=None):
+    """North arrow at `north` and scale bar from `scale`, both in map coordinates; None leaves one out.
+
+    box: width of the map in mm; puts a white background behind the scale bar, wide enough for the labels.
+    unit: length to which the symbols are scaled (default: 1/100 of the map width). size: font size.
+    """
     x0, x1 = ax.get_xlim()
-    k = (x1 - x0) / 100
+    k = unit or (x1 - x0) / 100
     if north is not None:
         x, y = north
         ax.add_patch(Polygon([[x, y + 4 * k], [x - k, y], [x, y + k]], fc="black", ec="black", lw=0.4, zorder=30))
         ax.add_patch(Polygon([[x, y + 4 * k], [x + k, y], [x, y + k]], fc="white", ec="black", lw=0.4, zorder=30))
-        ax.text(x, y + 4.3 * k, "N", ha="center", va="bottom", weight="bold", zorder=30)
+        ax.text(x, y + 4.3 * k, "N", ha="center", va="bottom", weight="bold", size=size, zorder=30)
     if scale is not None:
         x, y = scale
         t = [x + v * 1000 for v in km]
+        if box:
+            mm = (x1 - x0) / box
+            ax.add_patch(Rectangle((x - 1.4 * mm, y - 0.8 * mm), t[-1] - x + 5.6 * mm, 4.9 * mm, fc="white", ec="none", zorder=29))
         ax.add_collection(LineCollection([[(t[0], y), (t[-1], y)]] + [[(q, y), (q, y + 0.9 * k)] for q in t],
                                          colors="black", linewidths=0.7, zorder=30))
         for q, v in zip(t, km):
-            ax.text(q, y + 1.2 * k, f"{v:g}" + (" km" if v == km[-1] else ""), ha="center", va="bottom", zorder=30)
+            ax.text(q, y + 1.2 * k, f"{v:g}" + (" km" if v == km[-1] else ""), ha="center", va="bottom", size=size, zorder=30)
 
 
 def draw_stations(ax, stations, colors="white", size=16, lw=0.6):

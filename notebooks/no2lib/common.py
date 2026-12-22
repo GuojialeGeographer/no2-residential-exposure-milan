@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"              # downloaded originals (not in the repository)
 DERIVED = ROOT / "data" / "derived"      # small intermediate data shipped with the repository
 WORK = ROOT / "data" / "work"            # written by the notebooks, read by later notebooks
-FIGURES = ROOT / "figures"
+FIGURES = ROOT / "figures" / "notebooks"
 REFERENCE = ROOT / "data" / "reference" / "reference_values.csv"
 WORK.mkdir(parents=True, exist_ok=True)
-FIGURES.mkdir(exist_ok=True)
+FIGURES.mkdir(parents=True, exist_ok=True)
 
 CFG = yaml.safe_load((ROOT / "config.yml").read_text(encoding="utf-8"))
 CRS = CFG["crs"]
