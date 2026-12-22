@@ -12,9 +12,15 @@ predictors, after removing a network-wide annual factor. The model gives monthly
 with the residents of the census sections at the end of 2023. The area mean (AM) is compared with the population-weighted
 exposure (PWE).
 
+![Study area and monitoring stations](figures/thesis/fig3_1_study_area.png)
+
+Study area with land use and the 16 monitoring stations (Figure 3.1 of the thesis). Boundaries: ISTAT, CC BY 4.0. Land use: Regione
+Lombardia, DUSAF 7.0, CC BY 4.0. Roads and rivers: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
 ![Workflow and main results](figures/thesis/fig4_1_workflow.png)
 
-Figure 4.1 of the thesis. Roads: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+Workflow and main results (Figure 4.1 of the thesis). Roads: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 ## Main results
